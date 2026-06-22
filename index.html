@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>아트앤 (artn) 앱 다운로드</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+           margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; gap: 20px; background: #fafafa; color: #111; }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    p { color: #555; margin: 0 0 16px; }
+    a.btn { display: inline-block; padding: 14px 28px; border-radius: 12px; text-decoration: none;
+            font-weight: 600; color: #fff; min-width: 220px; text-align: center; }
+    .ios { background: #000; }
+    .android { background: #34a853; }
+    .box { text-align: center; padding: 24px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>아트앤 (artn)</h1>
+    <p>앱으로 이동 중입니다…</p>
+    <div id="fallback" class="hidden">
+      <p>자동 이동이 안 되면 아래에서 선택하세요.</p>
+      <p><a class="btn ios" href="https://apps.apple.com/kr/app/artn-%EC%95%84%ED%8A%B8%EC%95%A4/id1612273653">App Store (iPhone/iPad)</a></p>
+      <p><a class="btn android" href="https://play.google.com/store/apps/details?id=com.art.community.reactnative&hl=ko">Google Play (Android)</a></p>
+    </div>
+  </div>
+
+  <script>
+    var IOS_URL = "https://apps.apple.com/kr/app/artn-%EC%95%84%ED%8A%B8%EC%95%A4/id1612273653";
+    var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.art.community.reactnative&hl=ko";
+
+    var ua = navigator.userAgent || navigator.vendor || window.opera;
+    var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS
+    var isAndroid = /android/i.test(ua);
+
+    if (isIOS) {
+      window.location.replace(IOS_URL);
+    } else if (isAndroid) {
+      window.location.replace(ANDROID_URL);
+    } else {
+      // 데스크톱/기타: 선택 버튼 노출
+      document.getElementById('fallback').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
